@@ -1,9 +1,8 @@
 from fastapi.testclient import TestClient
 
-from app.main import app
-from app.services import llm_service
+from app import main
 
-client = TestClient(app)
+client = TestClient(main.app)
 
 
 def test_root_endpoint():
@@ -25,9 +24,10 @@ def test_chat_endpoint(monkeypatch):
         return "RAG retrieves relevant context before generating an answer."
 
     monkeypatch.setattr(
-    "app.main.generate_answer",
-    mock_generate_answer,
-)
+        main,
+        "generate_answer",
+        mock_generate_answer,
+    )
 
     response = client.post(
         "/api/v1/chat",
@@ -36,8 +36,8 @@ def test_chat_endpoint(monkeypatch):
 
     assert response.status_code == 200
     assert response.json()["question"] == "What is RAG?"
-    assert (
-        response.json()["answer"]== "RAG retrieves relevant context before generating an answer."
+    assert response.json()["answer"] == (
+        "RAG retrieves relevant context before generating an answer."
     )
 
 

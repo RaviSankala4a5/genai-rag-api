@@ -1,7 +1,10 @@
+
 from fastapi.testclient import TestClient
 
+# Import the main application module
 from app import main
 
+# Create a test client for the FastAPI application
 client = TestClient(main.app)
 
 
@@ -20,9 +23,12 @@ def test_health_endpoint():
 
 
 def test_chat_endpoint(monkeypatch):
+
+    # Mock the LLM service response
     def mock_generate_answer(question: str) -> str:
         return "RAG retrieves relevant context before generating an answer."
 
+    # Replace the real generate_answer function during this test
     monkeypatch.setattr(
         main,
         "generate_answer",

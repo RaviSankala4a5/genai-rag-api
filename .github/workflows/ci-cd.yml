@@ -45,11 +45,28 @@ jobs:
       - name: Check formatting
         run: ruff format --check .
 
+      - name: Debug project structure
+        run: |
+          echo "Current directory:"
+          pwd
+
+          echo "Project files:"
+          ls -la
+
+          echo "App directory:"
+          ls -la app
+
+          echo "Python import path:"
+          python -c "import sys; print(sys.path)"
+
+          echo "Check app import:"
+          python -c "import app; print(app.__file__)"
+
       # Step 6: Run automated tests
       - name: Run Pytest
         run: python -m pytest -v
         env:
-          PYTHONPATH: .
+          PYTHONPATH: ${{ github.workspace }}
 
   docker-build:
     name: Docker Build and Publish
